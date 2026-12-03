@@ -17,9 +17,16 @@
   //
   // What telek gains that it did not have: the refusal of `kotlinx-datetime:*-0.6.x-compat`, which
   // is 0.8.0 built against the OLD 0.6.x API and which Renovate reads as an upgrade.
+  //
+  // sborka's `automerge-own` is extended third (2026-12-03), so non-major bumps of the portfolio's
+  // own artefacts (`io.github.youndie.*`) merge themselves on green, the way the harness does. Both
+  // of its preconditions were checked on `main` that day: a pull request runs the build, and a
+  // merge to `main` deploys nothing by itself. A rule below the extends that names one of these
+  // artefacts still wins.
   extends: [
     "github>youndie/sborka",
     "github>youndie/sborka:automerge-harness",
+    "github>youndie/sborka:automerge-own",
   ],
 
   packageRules: [
