@@ -85,7 +85,9 @@ public fun BehaviourContext.connect(
 
     onDataCallbackQuery { query ->
         if (answerCallbackQueries) {
-            runCatching { answerCallbackQuery(query) }
+            // Best effort: a spinner left turning must not cost the user the input itself, and
+            // connect has no logger to tell anyone.
+            val _ = runCatching { answerCallbackQuery(query) }
         }
         val input = query.asTelekInput() ?: return@onDataCallbackQuery
         // The query's own `from`, not the message's: the message was sent by the bot, and in a

@@ -28,8 +28,9 @@ class RecordingEffectExecutorTest {
             withContext(Dispatchers.Default) {
                 var reads = 0
                 while (writer.isActive && reads++ < MAX_READS) {
-                    executor.effects.size
-                    executor.executed.size
+                    // The read is the point: it races the writer. Its value is not.
+                    val _ = executor.effects.size
+                    val _ = executor.executed.size
                 }
             }
             writer.join()
